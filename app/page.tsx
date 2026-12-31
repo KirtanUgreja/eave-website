@@ -130,7 +130,7 @@ export default function Page() {
           <p>Paste this line in Terminal and press Return. Eave tells you when there’s a new version.</p>
           <code id="line">{INSTALL.split("/").map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</code>
           <Copy />
-          <p className="small">Free and open source, for Macs with Apple silicon and macOS 15 or later.</p>
+          <p className="small">Free and open source, for Macs with Apple silicon and macOS 15 or later. Intel Macs are coming soon, and Windows is planned.</p>
         </div>
         <ul>
           <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
