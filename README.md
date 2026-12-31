@@ -6,7 +6,7 @@ The landing page for [Eave](https://github.com/KirtanUgreja/eave): a trackpad ma
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # writes the finished site to out/
-npm run deploy   # builds, then publishes out/ to https://eave-one.vercel.app
+npm run deploy   # builds, then publishes out/ to https://eave.byku.dev
 ```
 
 - `app/page.tsx`: the words, the sliders and the corners
@@ -19,3 +19,7 @@ npm run deploy   # builds, then publishes out/ to https://eave-one.vercel.app
 `npm run deploy` needs `.vercel/project.json`, which `vercel link` makes; choose the project called `eave`.
 
 Font: Rubik, under the SIL Open Font License (`public/OFL.txt`).
+
+## Licence
+
+The code has an [MIT licence](LICENSE). The film's music does not: it is "Boulevard" by JMHBM, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), edited, from the [Free Music Archive](https://freemusicarchive.org/music/beat-mekanik/single/boulevard-1/). Keep that credit wherever you use the film.

@@ -7,7 +7,7 @@
 web
 
 ## Users
-People with an Apple silicon Mac who like small, free, open-source utilities. They arrive from a shared link or GitHub, want to know within seconds what Eave does, and either copy the install line or leave. (Inferred from the owner's request to show the app to the world so people can download it.)
+People with an Apple silicon Mac who like small, free, open-source utilities. They arrive from a shared link or GitHub, want to know within seconds what Eave does, and either copy the install line or leave.
 
 ## Product Purpose
 Eave turns the four edges and four corners of a Mac trackpad into controls. Success is a visitor who understands that by trying it, then installs it.
@@ -38,7 +38,7 @@ The middle of the trackpad keeps working as normal; only the rim changes. The we
 
 ## Product Principles
 - Show the edge working before explaining it.
-- Few words, few sections. The owner has asked for minimal several times and has also rejected timid results.
+- Few words, few sections. Minimal, but not timid.
 - Never state more than the app does.
 
 ## Accessibility & Inclusion
