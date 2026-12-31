@@ -47,3 +47,4 @@ Everything the demo does is reachable by keyboard and touch. Reduced motion goes
 - No speed comparison: nobody has published figures for Rimlet.
 - Written in Blood, from the makers of OpenCode: about 3,100 lines, with some Objective-C.
 - Intel Macs: coming soon. It builds, but nobody has tested it on one. Windows: planned, with no date.
+- Sponsorship is by email only (ugrejakirtan0@gmail.com). There is no GitHub Sponsors profile.

@@ -140,6 +140,7 @@ export default function Page() {
           <li><b>Eave never goes online.</b> It asks macOS to block its internet access. A separate helper checks GitHub for updates once a day, and you can turn that off. Shortcuts you add run in Apple’s app and can go online.</li>
           <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={`${REPO}/blob/main/install.sh`}>read the script</a> first.</li>
           <li><b>A macOS update could break it.</b> Eave reads touches through a private part of macOS.</li>
+          <li><b>Help me make more free apps.</b> I want anyone to be able to open them, without Terminal. One Apple developer account, $99 a year, would cover every app I make. To sponsor it, email <a href="mailto:ugrejakirtan0@gmail.com">ugrejakirtan0@gmail.com</a>.</li>
         </ul>
         <footer>
           <img src="/icon.webp" width={44} height={44} alt="Eave" />
