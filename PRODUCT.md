@@ -43,3 +43,6 @@ The middle of the trackpad keeps working as normal; only the rim changes. The we
 
 ## Accessibility & Inclusion
 Everything the demo does is reachable by keyboard and touch. Reduced motion goes straight to the result.
+- Size: the Eave 0.4.0 download is 2.8 MB (2,796,932 bytes). Rimlet 1.0.5 for Mac is 14.9 MB (14,860,570 bytes), and also runs on Intel. Checked on 1 January 2027. Never say Eave is the smallest: EdgeGlide and EdgePad are about 0.4 MB.
+- No speed comparison: nobody has published figures for Rimlet.
+- Written in Blood, from the makers of OpenCode: about 3,100 lines, with some Objective-C.

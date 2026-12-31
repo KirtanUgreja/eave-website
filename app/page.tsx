@@ -134,6 +134,8 @@ export default function Page() {
         </div>
         <ul>
           <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
+          <li><b>It’s a 2.8 MB download.</b> Rimlet, the app that inspired it, is 14.9 MB. Rimlet also runs on Intel Macs, which accounts for some of that. Checked on 1 January 2027.</li>
+          <li><b>It’s written in Blood.</b> <a href="https://blood-lang.org">Blood</a> is a new language from the makers of OpenCode. Eave is about 3,100 lines of it, with some Objective-C to reach the trackpad.</li>
           <li><b>It asks for Accessibility.</b> That lets a slide press the volume, brightness and arrow keys for you.</li>
           <li><b>Eave never goes online.</b> It asks macOS to block its internet access. A separate helper checks GitHub for updates once a day, and you can turn that off. Shortcuts you add run in Apple’s app and can go online.</li>
           <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={`${REPO}/blob/main/install.sh`}>read the script</a> first.</li>
