@@ -6,6 +6,7 @@ import type { Box, Edge, Levels, Plan, mountPaper } from "@/lib/paper";
 import { sea } from "@/lib/sea";
 
 const REPO = "https://github.com/KirtanUgreja/eave";
+const DMG = `${REPO}/releases/latest/download/Eave.dmg`;
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/KirtanUgreja/eave/main/install.sh | sh";
 const APPS: [string, LucideIcon][] = [["Notes", NotebookPen], ["Calendar", Calendar], ["Terminal", Terminal], ["Screenshot", Camera], ["Lock Screen", Lock]];
 const EDGE: Record<Edge, { name: string; icon: LucideIcon; up: boolean }> = { top: { name: "Open an app", icon: LayoutGrid, up: false }, right: { name: "Volume", icon: Volume2, up: true }, bottom: { name: "Skip video", icon: FastForward, up: false }, left: { name: "Brightness", icon: Sun, up: true } };
@@ -27,8 +28,11 @@ function Copy() {
     catch { setNote("Copy the line below"); document.getElementById("line")?.scrollIntoView({ block: "center" }); }
     setTimeout(() => setNote(""), 3500);
   };
-  return <button type="button" onClick={copy} className="cta"><span aria-live="polite">{note || "Copy install line"}</span></button>;
+  return <button type="button" onClick={copy} className="copy"><span aria-live="polite">{note || "Copy install line"}</span></button>;
 }
+
+/** The way to the download goes past the steps, because macOS blocks the first launch. */
+const Get = () => <a className="cta" href="#install">Get Eave for Mac</a>;
 
 const CC = "https://creativecommons.org/licenses/by/4.0/";
 const FILMS = [
@@ -106,7 +110,7 @@ export default function Page() {
   const tapped = (c: number, detail: number) => { const now = performance.now(); if (detail === 0 || (tap.current.c === c && now - tap.current.t < 500)) hit(c); tap.current = { c, t: now }; };
 
   const Sign = corner < 0 ? EDGE[edge].icon : CORNERS[corner][2];
-  const pitch = <><p>Eave turns them into sliders. Try one here, or double-tap a corner.</p><Copy /></>;
+  const pitch = <><p>Eave turns them into sliders. Try one here, or double-tap a corner.</p><Get /></>;
   return (
     <main className={`is-${state}`}>
       <section className={`pad ${plan?.tall ? "is-tall" : ""}`} style={{ "--s": plan?.s ?? 1, "--p": `${plan?.pad.h ?? 400}px` } as CSSProperties} aria-label="Try Eave">
@@ -128,7 +132,7 @@ export default function Page() {
               : <div className="hud" key={corner}><Sign /><b>{CORNERS[corner][1]}</b></div>}
           </div>
         </>}
-        {state === "flat" && <div className="words"><h1>Your trackpad has edges</h1><p>Eave turns them into sliders for volume, brightness, video and apps.</p><Copy /></div>}
+        {state === "flat" && <div className="words"><h1>Your trackpad has edges</h1><p>Eave turns them into sliders for volume, brightness, video and apps.</p><Get /></div>}
       </section>
 
       <Film />
@@ -136,20 +140,32 @@ export default function Page() {
       <section className="more" id="install">
         <h2>Get Eave for your Mac</h2>
         <div className="note">
-          <p>Paste this line in Terminal and press Return. Eave tells you when there’s a new version.</p>
-          <code id="line">{INSTALL.split("/").map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</code>
-          <Copy />
+          <p>macOS blocks Eave the first time, because Apple hasn’t checked it. You allow it once.</p>
+          <ol>
+            <li>Open the download and drag Eave to <b>Applications</b>.</li>
+            <li>Open your Applications folder and double-click Eave. When macOS blocks it, press <b>Done</b>, not Move to Trash.</li>
+            <li>Now go to <b>System Settings → Privacy &amp; Security</b>, scroll down to Security and press <b>Open Anyway</b>.</li>
+            <li>Enter your Mac’s password. If macOS asks once more, press <b>Open</b>.</li>
+          </ol>
+          <p className="small"><b>No Open Anyway button?</b> It only appears after you try to open Eave and macOS blocks it, and it goes away after about an hour. Do step 2 again, then look again.</p>
+          <a className="cta" href={DMG}>Download Eave.dmg</a>
+          <details>
+            <summary>Use Terminal instead</summary>
+            <p>Paste this line and press Return. It skips the steps above, but newer versions of macOS may warn you about pasting.</p>
+            <code id="line">{INSTALL.split("/").map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</code>
+            <Copy />
+          </details>
           <p className="small">Free and open source, for Macs with Apple silicon and macOS 15 or later. Intel Macs are coming soon, and Windows is planned.</p>
         </div>
         <ul>
           <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
-          <li><b>It’s a 2.8 MB download.</b> Rimlet, the app that inspired it, is 14.9 MB. Rimlet also runs on Intel Macs, which accounts for some of that. Checked on 1 January 2027.</li>
+          <li><b>It’s a 2.5 MB download.</b> Rimlet, the app that inspired it, is 14.9 MB. Rimlet also runs on Intel Macs, which accounts for some of that. Checked on 1 January 2027.</li>
           <li><b>It’s written in Blood.</b> <a href="https://blood-lang.org">Blood</a> is a new language from the makers of OpenCode. Eave is about 3,100 lines of it, with some Objective-C to reach the trackpad.</li>
-          <li><b>It asks for Accessibility.</b> That lets a slide press the volume, brightness and arrow keys for you.</li>
+          <li><b>It asks for Accessibility.</b> That lets a slide press the volume, brightness and arrow keys for you. Newer versions of macOS may call it System &amp; App Protection Override.</li>
           <li><b>Eave never goes online.</b> It asks macOS to block its internet access. A separate helper checks GitHub for updates once a day, and you can turn that off. Shortcuts you add run in Apple’s app and can go online.</li>
-          <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={`${REPO}/blob/main/install.sh`}>read the script</a> first.</li>
+          <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={REPO}>read all of its code</a> first.</li>
           <li><b>A macOS update could break it.</b> Eave reads touches through a private part of macOS.</li>
-          <li><b>Help me make more free apps.</b> I want anyone to be able to open them, without Terminal. One Apple developer account, $99 a year, would cover every app I make. To sponsor it, email <a href="mailto:ugrejakirtan0@gmail.com">ugrejakirtan0@gmail.com</a>.</li>
+          <li><b>Help me make more free apps.</b> I want them to open like any other app, without a trip to System Settings. One Apple developer account, $99 a year, would cover every app I make. To sponsor it, email <a href="mailto:ugrejakirtan0@gmail.com">ugrejakirtan0@gmail.com</a>.</li>
         </ul>
         <footer>
           <img src="/icon.webp" width={44} height={44} alt="Eave" />

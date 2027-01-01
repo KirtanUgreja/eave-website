@@ -7,7 +7,7 @@
 web
 
 ## Users
-People with an Apple silicon Mac who like small, free, open-source utilities. They arrive from a shared link or GitHub, want to know within seconds what Eave does, and either copy the install line or leave.
+People with an Apple silicon Mac who like small, free, open-source utilities. They arrive from a shared link or GitHub, want to know within seconds what Eave does, and either download it or leave.
 
 ## Product Purpose
 Eave turns the four edges and four corners of a Mac trackpad into controls. Success is a visitor who understands that by trying it, then installs it.
@@ -20,7 +20,7 @@ The middle of the trackpad keeps working as normal; only the rim changes. The we
 - Corners respond to a light double tap: open an app, mute, play or pause, screenshot, lock the screen and more.
 - An app can have its own set of edges.
 - Needs Apple silicon and macOS 15 or later. Not in the App Store.
-- Installed with one line in Terminal. From 0.4.0, Eave offers new versions itself.
+- Installed from a DMG. macOS blocks the first launch until the user presses Open Anyway in System Settings, once. One line in Terminal also works. From 0.4.0, Eave offers new versions itself.
 - Asks for Accessibility, so a slide can press the volume, brightness and arrow keys.
 - Asks macOS to refuse it all internet access. A separate helper asks GitHub once a day for the newest version number; it can be turned off. A shortcut the user adds runs in Apple's app and can still go online.
 - Apple has not checked it, because that needs a paid developer account.
@@ -43,7 +43,7 @@ The middle of the trackpad keeps working as normal; only the rim changes. The we
 
 ## Accessibility & Inclusion
 Everything the demo does is reachable by keyboard and touch. Reduced motion goes straight to the result.
-- Size: the Eave 0.4.0 download is 2.8 MB (2,796,932 bytes). Rimlet 1.0.5 for Mac is 14.9 MB (14,860,570 bytes), and also runs on Intel. Checked on 1 January 2027. Never say Eave is the smallest: EdgeGlide and EdgePad are about 0.4 MB.
+- Size: the Eave 0.6.0 DMG is 2.5 MB (2,509,533 bytes). Rimlet 1.0.5 for Mac is 14.9 MB (14,860,570 bytes), and also runs on Intel. Checked on 1 January 2027. Never say Eave is the smallest: EdgeGlide and EdgePad are about 0.4 MB.
 - No speed comparison: nobody has published figures for Rimlet.
 - Written in Blood, from the makers of OpenCode: about 3,100 lines, with some Objective-C.
 - Intel Macs: coming soon. It builds, but nobody has tested it on one. Windows: planned, with no date.
