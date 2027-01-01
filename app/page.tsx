@@ -153,7 +153,7 @@ function Install({ os, intel, found, choose }: { os: Os; intel: boolean; found: 
         <div className="note maker">
           <h3><span>Made by</span> Kirtan Ugreja</h3>
           <div>
-            <p>I’m an AI engineer in Gujarat, India, and co-founder of Swarvani AI. I build software end to end, and small free Mac apps like this one and <a href="https://no-touchy.vercel.app">No Touchy</a>.</p>
+            <p>I’m an AI engineer in Gujarat, India, and co-founder of Swarvani AI. I build software end to end, and small free Mac apps like this one.</p>
             <a className="cta" href={ME}>See my portfolio</a>
           </div>
         </div>
