@@ -30,19 +30,28 @@ function Copy() {
   return <button type="button" onClick={copy} className="cta"><span aria-live="polite">{note || "Copy install line"}</span></button>;
 }
 
-const MUSIC = "https://freemusicarchive.org/music/beat-mekanik/single/boulevard-1/";
+const CC = "https://creativecommons.org/licenses/by/4.0/";
+const FILMS = [
+  { src: "/film-2.mp4", poster: "/film-2.webp", time: "0:59", long: "59 seconds", other: "Watch the short one, 0:31", song: "Home Was You", by: "Scott Buckley", href: "https://www.scottbuckley.com.au/library/home-was-you/", about: "A story in 59 seconds. At night, a loud advert on a laptop wakes a baby. Then the scene rewinds, and a finger on the edge of the trackpad turns the volume down, skips back and dims the screen. The baby sleeps until morning." },
+  { src: "/film.mp4", poster: "/film.webp", time: "0:31", long: "31 seconds", other: "Watch the story, 0:59", song: "Boulevard", by: "JMHBM", href: "https://freemusicarchive.org/music/beat-mekanik/single/boulevard-1/", about: "Eave in 31 seconds: a finger slides along each edge of a trackpad to change the volume and brightness, skip ahead and open an app, then double-taps a corner to mute." },
+];
 
-/** The launch film. Nothing but its poster loads until someone presses play. */
+/** The two launch films, one at a time. Nothing but a poster loads until someone presses play. */
 function Film() {
-  const video = useRef<HTMLVideoElement>(null), [on, setOn] = useState(false);
+  const video = useRef<HTMLVideoElement>(null), [on, setOn] = useState(false), [pick, setPick] = useState(0), film = FILMS[pick];
   const play = () => { setOn(true); video.current?.focus({ preventScroll: true }); video.current?.play().catch(() => {}); };
+  const swap = () => { setPick(1 - pick); setOn(true); };
+  useEffect(() => { if (on) video.current?.play().catch(() => {}); }, [pick]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className="film" aria-label="The Eave film">
+    <section className="film" aria-label="The Eave films">
       <div className="reel">
-        <video ref={video} src="/film.mp4" poster="/film.webp" preload="none" playsInline controls={on} tabIndex={on ? 0 : -1} width={1920} height={1080} aria-label="Eave in 31 seconds: a finger slides along each edge of a trackpad to change the volume and brightness, skip ahead and open an app, then double-taps a corner to mute." />
-        {!on && <button type="button" className="cta play" onClick={play} aria-label="Play the film, 31 seconds"><Play aria-hidden /><b>Play the film</b><span>0:31</span></button>}
+        <video key={film.src} ref={video} src={film.src} poster={film.poster} preload="none" playsInline controls={on} tabIndex={on ? 0 : -1} width={1920} height={1080} aria-label={film.about} />
+        {!on && <button type="button" className="cta play" onClick={play} aria-label={`Play the film, ${film.long}`}><Play aria-hidden /><b>Play the film</b><span>{film.time}</span></button>}
       </div>
-      <p>Music: “<a href={MUSIC}>Boulevard</a>” by JMHBM, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited.</p>
+      <div className="under">
+        <button type="button" onClick={swap}>{film.other}</button>
+        <p>Music: “<a href={film.href}>{film.song}</a>” by {film.by}, <a href={CC}>CC BY 4.0</a>, edited.</p>
+      </div>
     </section>
   );
 }
