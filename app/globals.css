@@ -69,6 +69,9 @@ p, li { text-wrap: pretty; }
 .copy { min-height: 44px; margin-top: 8px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .copy:hover, .note summary:hover { text-decoration-color: var(--accent); }
 .note .cta { text-decoration: none; }
+.maker { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px clamp(32px, 6vw, 96px); align-items: center; }
+.maker h3 { font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.02; }
+.maker h3 span { display: block; margin-bottom: .5em; font-size: 1.25rem; letter-spacing: 0; color: var(--accent); }
 .systems { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: -16px; }
 .systems button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 16px; background: #36373c; font-weight: 500; font-size: 1.1rem; box-shadow: 2px 3px 4px #00000040; transition: background .18s; }
 .systems button:hover { background: #45464c; }
@@ -87,7 +90,7 @@ footer span { margin-left: auto; }
 @media (max-width: 959px), (max-aspect-ratio: 105/100) { .pad { min-height: 760px; } }
 @media (min-width: 600px) and (max-width: 959px) { .pad { min-height: 920px; } }
 @media (max-width: 480px) { .play { left: 8px; bottom: 8px; min-height: 44px; gap: 7px; padding: 0 13px 0 11px; border-radius: 14px; font-size: .95rem; } .play b { display: none; } .play svg { width: 16px; height: 16px; } }
-@media (max-width: 860px) { .more { grid-template-columns: minmax(0, 1fr); } footer span { margin-left: 0; } }
+@media (max-width: 860px) { .more, .maker { grid-template-columns: minmax(0, 1fr); } footer span { margin-left: 0; } }
 /* On a wide screen the headline and the pitch sit either side of the Mac. */
 .pad:not(.is-tall) .words h1 { font-size: min(20cqw, calc(88px * var(--s))); }
 .pad:not(.is-tall) .words p:not(.name) { margin: 0; font-size: clamp(1rem, 7.4cqw, 1.6rem); }

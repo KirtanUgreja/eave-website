@@ -6,6 +6,7 @@ import type { Box, Edge, Levels, Plan, mountPaper } from "@/lib/paper";
 import { sea } from "@/lib/sea";
 
 const REPO = "https://github.com/KirtanUgreja/eave";
+const ME = "https://www.kirtanugreja.me/";
 const DMG = `${REPO}/releases/latest/download/Eave.dmg`;
 /** The test release. GitHub's "latest" stays on the normal one, so these name theirs. */
 const TEST = `${REPO}/releases/download/v0.7.0`, EXE = `${TEST}/Eave.exe`, INTEL = `${TEST}/Eave-Intel-test.dmg`, ISSUE = `${REPO}/issues/new/choose`;
@@ -149,9 +150,16 @@ function Install({ os, intel, found, choose }: { os: Os; intel: boolean; found: 
           <li><b>What it does elsewhere.</b> Slide along the edges of a trackpad for volume, brightness, video and apps. The middle stays normal.</li>
           <li><b>Where it runs.</b> On Macs, with a first test version for Windows.</li>
         </ul>}
+        <div className="note maker">
+          <h3><span>Made by</span> Kirtan Ugreja</h3>
+          <div>
+            <p>I’m an AI engineer in Gujarat, India, and co-founder of Swarvani AI. I build software end to end, and small free Mac apps like this one and <a href="https://no-touchy.vercel.app">No Touchy</a>.</p>
+            <a className="cta" href={ME}>See my portfolio</a>
+          </div>
+        </div>
         <footer>
           <img src="/icon.webp" width={44} height={44} alt="Eave" />
-          <a href={REPO}>GitHub</a><a href={`${REPO}/blob/main/docs/using.md`}>User guide</a><a href={`${REPO}/issues`}>Report a problem</a>
+          <a href={REPO}>GitHub</a><a href={`${REPO}/blob/main/docs/using.md`}>User guide</a><a href={`${REPO}/issues`}>Report a problem</a><a href={ME}>Kirtan Ugreja</a>
           <span>Inspired by <a href="https://www.rimlet.app">Rimlet</a>, and not affiliated with it.</span>
         </footer>
       </section>

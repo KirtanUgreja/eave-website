@@ -49,4 +49,5 @@ Everything the demo does is reachable by keyboard and touch. Reduced motion goes
 - Intel Macs: a test version, in the 0.7.0 prerelease. Nobody has tried it on a real one.
 - Windows: a test version (Eave.exe, 2.2 MB, unsigned), in the same prerelease. Tested with pretend touches on a Windows server, never on a real touchpad. Needs a precision touchpad. No updates.
 - Linux: nothing is built. Never offer a download.
+- Made by Kirtan Ugreja, an AI engineer in Gujarat, India, and co-founder of Swarvani AI. Portfolio: https://www.kirtanugreja.me/
 - Sponsorship is by email only (ugrejakirtan0@gmail.com). There is no GitHub Sponsors profile.

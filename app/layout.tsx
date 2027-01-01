@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eave.byku.dev"),
   title: "Eave for Mac: your trackpad has edges",
   description: about,
+  authors: [{ name: "Kirtan Ugreja", url: "https://www.kirtanugreja.me/" }],
   icons: "/icon.webp",
   openGraph: { title: "Your trackpad has edges", description: about, images: { url: "/social.png", width: 1280, height: 640, alt: "A glowing trackpad with a job on each edge: brightness, launcher, volume and skip video" } },
   twitter: { card: "summary_large_image" },
