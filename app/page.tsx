@@ -155,6 +155,7 @@ function Install({ os, intel, found, choose }: { os: Os; intel: boolean; found: 
           <div>
             <p>I’m an AI engineer in Gujarat, India, and co-founder of Swarvani AI. I build software end to end, and small free Mac apps like this one.</p>
             <a className="cta" href={ME}>See my portfolio</a>
+            <p className="links"><a href="https://www.linkedin.com/in/kirtan-ugreja/">LinkedIn</a><a href="https://github.com/KirtanUgreja">GitHub</a><a href="mailto:ugrejakirtan0@gmail.com">Email</a></p>
           </div>
         </div>
         <footer>
