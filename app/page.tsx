@@ -1,12 +1,18 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Calendar, Camera, FastForward, LayoutGrid, Lock, NotebookPen, Play, Sun, Terminal, Volume2, VolumeX, type LucideIcon } from "lucide-react";
 import type { Box, Edge, Levels, Plan, mountPaper } from "@/lib/paper";
 import { sea } from "@/lib/sea";
 
 const REPO = "https://github.com/KirtanUgreja/eave";
 const DMG = `${REPO}/releases/latest/download/Eave.dmg`;
+/** The test release. GitHub's "latest" stays on the normal one, so these name theirs. */
+const TEST = `${REPO}/releases/download/v0.7.0`, EXE = `${TEST}/Eave.exe`, INTEL = `${TEST}/Eave-Intel-test.dmg`, ISSUE = `${REPO}/issues/new/choose`;
+/** Where feedback goes. Set it in .env.local; without it the page asks for GitHub issues only. */
+const MAIL = process.env.NEXT_PUBLIC_FEEDBACK_MAIL;
+const OS = { mac: "Mac", windows: "Windows", linux: "Linux" };
+type Os = keyof typeof OS;
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/KirtanUgreja/eave/main/install.sh | sh";
 const APPS: [string, LucideIcon][] = [["Notes", NotebookPen], ["Calendar", Calendar], ["Terminal", Terminal], ["Screenshot", Camera], ["Lock Screen", Lock]];
 const EDGE: Record<Edge, { name: string; icon: LucideIcon; up: boolean }> = { top: { name: "Open an app", icon: LayoutGrid, up: false }, right: { name: "Volume", icon: Volume2, up: true }, bottom: { name: "Skip video", icon: FastForward, up: false }, left: { name: "Brightness", icon: Sun, up: true } };
@@ -31,8 +37,8 @@ function Copy() {
   return <button type="button" onClick={copy} className="copy"><span aria-live="polite">{note || "Copy install line"}</span></button>;
 }
 
-/** The way to the download goes past the steps, because macOS blocks the first launch. */
-const Get = () => <a className="cta" href="#install">Get Eave for Mac</a>;
+/** The way to the download goes past the steps, because macOS and Windows warn at the first launch. */
+const Get = ({ os }: { os: Os }) => <a className="cta" href="#install">{os === "linux" ? "Eave for Linux" : `Get Eave for ${OS[os]}`}</a>;
 
 const CC = "https://creativecommons.org/licenses/by/4.0/";
 const FILMS = [
@@ -60,7 +66,100 @@ function Film() {
   );
 }
 
+/** What the visitor's computer seems to be. Only Chrome and its relatives tell an Intel Mac from the others. */
+function useSystem() {
+  const [os, setOs] = useState<Os>("mac"), [found, setFound] = useState<Os | null>(null), [intel, setIntel] = useState(false);
+  useEffect(() => {
+    const ua = navigator.userAgent, asked = location.hash.slice(1);
+    const phone = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const is: Os | null = phone ? null : /Windows/.test(ua) ? "windows" : /Macintosh/.test(ua) ? "mac" : /Linux|X11|CrOS/.test(ua) ? "linux" : null;
+    setFound(is);
+    if (Object.hasOwn(OS, asked)) { setOs(asked as Os); document.getElementById("install")?.scrollIntoView(); } else if (is) setOs(is);
+    const more = (navigator as Navigator & { userAgentData?: { getHighEntropyValues(k: string[]): Promise<{ architecture?: string }> } }).userAgentData;
+    if (is === "mac") more?.getHighEntropyValues(["architecture"]).then((v) => setIntel(v.architecture === "x86")).catch(() => {});
+  }, []);
+  return { os, setOs, found, intel };
+}
+
+/** Asks whoever tries a version nobody has tried to say how it went. */
+const Tell = ({ on, children }: { on: string; children: ReactNode }) => <p className="tell">{children} {MAIL && <><a href={`mailto:${MAIL}?subject=${encodeURIComponent(`Eave on ${on}`)}`}>Email us</a> or </>}<a href={ISSUE}>{MAIL ? "open" : "Open"} a GitHub issue</a>.</p>;
+const HOW = "Then tell us how it went, even if everything worked, so we can improve it.";
+
+function Install({ os, intel, found, choose }: { os: Os; intel: boolean; found: Os | null; choose: (os: Os) => void }) {
+  return (
+      <section className="more" id="install">
+        <h2>{os === "mac" ? "Get Eave for your Mac" : os === "windows" ? "Get Eave for Windows" : "Eave for Linux"}</h2>
+        <div className="systems" role="group" aria-label="Your system">
+          {(Object.keys(OS) as Os[]).map((o) => <button key={o} type="button" aria-pressed={os === o} onClick={() => choose(o)}>{OS[o]}{found === o && <span>Yours</span>}</button>)}
+        </div>
+        {os === "mac" && <div className="note">
+          <p>macOS blocks Eave the first time, because Apple hasn’t checked it. You allow it once.</p>
+          <ol>
+            <li>Open the download and drag Eave to <b>Applications</b>.</li>
+            <li>Open your Applications folder and double-click Eave. When macOS blocks it, press <b>Done</b>, not Move to Trash.</li>
+            <li>Now go to <b>System Settings → Privacy &amp; Security</b>, scroll down to Security and press <b>Open Anyway</b>.</li>
+            <li>Enter your Mac’s password. If macOS asks once more, press <b>Open</b>.</li>
+          </ol>
+          <p className="small"><b>No Open Anyway button?</b> It only appears after you try to open Eave and macOS blocks it, and it goes away after about an hour. Do step 2 again, then look again.</p>
+          {intel ? <><a className="cta" href={INTEL}>Download for Intel Macs</a><Tell on="an Intel Mac"><b>Not tested yet.</b> Nobody has tried Eave on a real Intel Mac. If you’re the first, please test it on yours. {HOW}</Tell></>
+            : <a className="cta" href={DMG}>Download Eave.dmg</a>}
+          {!intel && <details>
+            <summary>Use Terminal instead</summary>
+            <p>Paste this line and press Return. It skips the steps above, but newer versions of macOS may warn you about pasting.</p>
+            <code id="line">{INSTALL.split("/").map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</code>
+            <Copy />
+          </details>}
+          {intel ? <p className="small">Free and open source, for macOS 15 or later. On a Mac with Apple silicon, <a href={DMG}>get the normal download</a>.</p>
+            : <><details><summary>I have an Intel Mac</summary><Tell on="an Intel Mac">Get the <a href={INTEL}>test version for Intel Macs</a>. <b>It’s not tested yet:</b> nobody has tried it on a real one. If you’re the first, please test it on yours. {HOW}</Tell></details>
+              <p className="small">Free and open source, for Macs with Apple silicon and macOS 15 or later.</p></>}
+        </div>}
+        {os === "windows" && <div className="note">
+          <p><b>Not tested on a real touchpad yet.</b> It passes our tests on a Windows server, but those only pretend to touch.</p>
+          <ol>
+            <li>Download <b>Eave.exe</b> and open it. There is nothing to install.</li>
+            <li>If Windows says it protected your PC, press <b>More info</b>, then <b>Run anyway</b>. It may warn you because Eave isn’t signed.</li>
+            <li>Slide along the right edge of your touchpad. The volume should change.</li>
+          </ol>
+          <a className="cta" href={EXE}>Download Eave.exe</a>
+          <Tell on="Windows">If you’re the first to use it, please test it on your machine. {HOW}</Tell>
+          <p className="small">Free and open source, for 64-bit Windows 11 and a precision touchpad. To see if yours is one, look in <b>Settings → Bluetooth &amp; devices → Touchpad</b>.</p>
+        </div>}
+        {os === "linux" && <div className="note">
+          <p><b>There’s nothing to download yet.</b> Eave hasn’t been built or tested for Linux.</p>
+          <Tell on="Linux">Do you want it? Tell us which Linux and which laptop you use.</Tell>
+          <a className="cta" href={REPO}>Read the code</a>
+        </div>}
+        {os === "mac" ? <ul>
+          <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
+          <li><b>It’s a 2.5 MB download.</b> Rimlet, the app that inspired it, is 14.9 MB. Rimlet also runs on Intel Macs, which accounts for some of that. Checked on 1 January 2027.</li>
+          <li><b>It’s written in Blood.</b> <a href="https://blood-lang.org">Blood</a> is a new language from the makers of OpenCode. Eave is about 3,100 lines of it, with some Objective-C to reach the trackpad.</li>
+          <li><b>It asks for Accessibility.</b> That lets a slide press the volume, brightness and arrow keys for you. Newer versions of macOS may call it System &amp; App Protection Override.</li>
+          <li><b>Eave never goes online.</b> It asks macOS to block its internet access. A separate helper checks GitHub for updates once a day, and you can turn that off. Shortcuts you add run in Apple’s app and can go online.</li>
+          <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={REPO}>read all of its code</a> first.</li>
+          <li><b>A macOS update could break it.</b> Eave reads touches through a private part of macOS.</li>
+          <li><b>Help me make more free apps.</b> I want them to open like any other app, without a trip to System Settings. One Apple developer account, $99 a year, would cover every app I make. To sponsor it, email <a href="mailto:ugrejakirtan0@gmail.com">ugrejakirtan0@gmail.com</a>.</li>
+        </ul> : os === "windows" ? <ul>
+          <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
+          <li><b>It’s a 2.2 MB download.</b> One file, and no installer.</li>
+          <li><b>Brightness needs a built-in screen.</b> Eave can’t dim a separate monitor.</li>
+          <li><b>It doesn’t update itself.</b> Look on <a href={`${REPO}/releases`}>GitHub</a> for new versions.</li>
+          <li><b>It pauses for some apps.</b> Windows stops Eave while an app running as administrator is in front.</li>
+          <li><b>Eave has nothing that goes online.</b> On a Mac the system enforces that too. Windows has no such lock, but you can <a href={REPO}>read all of its code</a>.</li>
+        </ul> : <ul>
+          <li><b>What it does elsewhere.</b> Slide along the edges of a trackpad for volume, brightness, video and apps. The middle stays normal.</li>
+          <li><b>Where it runs.</b> On Macs, with a first test version for Windows.</li>
+        </ul>}
+        <footer>
+          <img src="/icon.webp" width={44} height={44} alt="Eave" />
+          <a href={REPO}>GitHub</a><a href={`${REPO}/blob/main/docs/using.md`}>User guide</a><a href={`${REPO}/issues`}>Report a problem</a>
+          <span>Inspired by <a href="https://www.rimlet.app">Rimlet</a>, and not affiliated with it.</span>
+        </footer>
+      </section>
+  );
+}
+
 export default function Page() {
+  const { os, setOs, found, intel } = useSystem();
   const canvas = useRef<HTMLCanvasElement>(null), paper = useRef<ReturnType<typeof mountPaper> | null>(null), levels = useRef<Levels>({ ...START });
   const [plan, setPlan] = useState<Plan | null>(null), [level, setLevel] = useState<Levels>(START), [edge, setEdge] = useState<Edge>("right"), [corner, setCorner] = useState(-1);
   const [state, setState] = useState<"loading" | "ready" | "settled" | "flat">("loading");
@@ -110,7 +209,7 @@ export default function Page() {
   const tapped = (c: number, detail: number) => { const now = performance.now(); if (detail === 0 || (tap.current.c === c && now - tap.current.t < 500)) hit(c); tap.current = { c, t: now }; };
 
   const Sign = corner < 0 ? EDGE[edge].icon : CORNERS[corner][2];
-  const pitch = <><p>Eave turns them into sliders. Try one here, or double-tap a corner.</p><Get /></>;
+  const pitch = <><p>Eave turns them into sliders. Try one here, or double-tap a corner.</p><Get os={os} /></>;
   return (
     <main className={`is-${state}`}>
       <section className={`pad ${plan?.tall ? "is-tall" : ""}`} style={{ "--s": plan?.s ?? 1, "--p": `${plan?.pad.h ?? 400}px` } as CSSProperties} aria-label="Try Eave">
@@ -132,47 +231,12 @@ export default function Page() {
               : <div className="hud" key={corner}><Sign /><b>{CORNERS[corner][1]}</b></div>}
           </div>
         </>}
-        {state === "flat" && <div className="words"><h1>Your trackpad has edges</h1><p>Eave turns them into sliders for volume, brightness, video and apps.</p><Get /></div>}
+        {state === "flat" && <div className="words"><h1>Your trackpad has edges</h1><p>Eave turns them into sliders for volume, brightness, video and apps.</p><Get os={os} /></div>}
       </section>
 
       <Film />
 
-      <section className="more" id="install">
-        <h2>Get Eave for your Mac</h2>
-        <div className="note">
-          <p>macOS blocks Eave the first time, because Apple hasn’t checked it. You allow it once.</p>
-          <ol>
-            <li>Open the download and drag Eave to <b>Applications</b>.</li>
-            <li>Open your Applications folder and double-click Eave. When macOS blocks it, press <b>Done</b>, not Move to Trash.</li>
-            <li>Now go to <b>System Settings → Privacy &amp; Security</b>, scroll down to Security and press <b>Open Anyway</b>.</li>
-            <li>Enter your Mac’s password. If macOS asks once more, press <b>Open</b>.</li>
-          </ol>
-          <p className="small"><b>No Open Anyway button?</b> It only appears after you try to open Eave and macOS blocks it, and it goes away after about an hour. Do step 2 again, then look again.</p>
-          <a className="cta" href={DMG}>Download Eave.dmg</a>
-          <details>
-            <summary>Use Terminal instead</summary>
-            <p>Paste this line and press Return. It skips the steps above, but newer versions of macOS may warn you about pasting.</p>
-            <code id="line">{INSTALL.split("/").map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</code>
-            <Copy />
-          </details>
-          <p className="small">Free and open source, for Macs with Apple silicon and macOS 15 or later. Intel Macs are coming soon, and Windows is planned.</p>
-        </div>
-        <ul>
-          <li><b>The middle stays normal.</b> Only the edges change, and you choose what each one does. A double tap on a corner can do something too.</li>
-          <li><b>It’s a 2.5 MB download.</b> Rimlet, the app that inspired it, is 14.9 MB. Rimlet also runs on Intel Macs, which accounts for some of that. Checked on 1 January 2027.</li>
-          <li><b>It’s written in Blood.</b> <a href="https://blood-lang.org">Blood</a> is a new language from the makers of OpenCode. Eave is about 3,100 lines of it, with some Objective-C to reach the trackpad.</li>
-          <li><b>It asks for Accessibility.</b> That lets a slide press the volume, brightness and arrow keys for you. Newer versions of macOS may call it System &amp; App Protection Override.</li>
-          <li><b>Eave never goes online.</b> It asks macOS to block its internet access. A separate helper checks GitHub for updates once a day, and you can turn that off. Shortcuts you add run in Apple’s app and can go online.</li>
-          <li><b>Apple hasn’t checked it.</b> That needs a paid developer account. You can <a href={REPO}>read all of its code</a> first.</li>
-          <li><b>A macOS update could break it.</b> Eave reads touches through a private part of macOS.</li>
-          <li><b>Help me make more free apps.</b> I want them to open like any other app, without a trip to System Settings. One Apple developer account, $99 a year, would cover every app I make. To sponsor it, email <a href="mailto:ugrejakirtan0@gmail.com">ugrejakirtan0@gmail.com</a>.</li>
-        </ul>
-        <footer>
-          <img src="/icon.webp" width={44} height={44} alt="Eave" />
-          <a href={REPO}>GitHub</a><a href={`${REPO}/blob/main/docs/using.md`}>User guide</a><a href={`${REPO}/issues`}>Report a problem</a>
-          <span>Inspired by <a href="https://www.rimlet.app">Rimlet</a>, and not affiliated with it.</span>
-        </footer>
-      </section>
+      <Install os={os} intel={intel} found={found} choose={setOs} />
     </main>
   );
 }

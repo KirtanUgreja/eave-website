@@ -17,6 +17,8 @@ npm run deploy   # builds, then publishes out/ to https://eave.byku.dev
 - `public/film-2.mp4`: the story, the film the page opens with. Music: "Home Was You" by Scott Buckley, CC BY 4.0, edited
 - `public/film.mp4`: the short film. Music: "Boulevard" by JMHBM, CC BY 4.0, edited
 
+The page guesses the visitor's system; `/#windows`, `/#linux` and `/#mac` choose one. Put `NEXT_PUBLIC_FEEDBACK_MAIL=` and an address in `.env.local` to ask for feedback by email too.
+
 `npm run deploy` needs `.vercel/project.json`, which `vercel link` makes; choose the project called `eave`.
 
 Font: Rubik, under the SIL Open Font License (`public/OFL.txt`).
